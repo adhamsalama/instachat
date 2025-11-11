@@ -1,0 +1,386 @@
+{
+	"info": {
+		"_postman_id": "instachat-api-collection",
+		"name": "InstaChat API",
+		"description": "Complete API collection for InstaChat - a high-throughput, multi-tenant chat system",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Applications",
+			"item": [
+				{
+					"name": "Create Application",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set('applicationToken', response.token);",
+									"    pm.environment.set('applicationToken', response.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"application\": {\n    \"name\": \"My Chat App\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/applications",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"applications"
+							]
+						},
+						"description": "Creates a new application and returns a unique token"
+					},
+					"response": []
+				},
+				{
+					"name": "List Applications",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/applications",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"applications"
+							]
+						},
+						"description": "Retrieves all applications"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Application",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/applications/{{applicationToken}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"applications",
+								"{{applicationToken}}"
+							]
+						},
+						"description": "Retrieves a specific application by token"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Application",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"application\": {\n    \"name\": \"Updated App Name\"\n  }\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/applications/{{applicationToken}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"applications",
+								"{{applicationToken}}"
+							]
+						},
+						"description": "Updates an application's name"
+					},
+					"response": []
+				}
+			],
+			"description": "Application management endpoints"
+		},
+		{
+			"name": "Chats",
+			"item": [
+				{
+					"name": "Create Chat",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set('chatNumber', response.number);",
+									"    pm.environment.set('chatNumber', response.number);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/applications/{{applicationToken}}/chats",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"applications",
+								"{{applicationToken}}",
+								"chats"
+							]
+						},
+						"description": "Creates a new chat with sequential numbering"
+					},
+					"response": []
+				},
+				{
+					"name": "List Chats",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/applications/{{applicationToken}}/chats",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"applications",
+								"{{applicationToken}}",
+								"chats"
+							]
+						},
+						"description": "Retrieves all chats for an application"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Chat",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/applications/{{applicationToken}}/chats/{{chatNumber}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"applications",
+								"{{applicationToken}}",
+								"chats",
+								"{{chatNumber}}"
+							]
+						},
+						"description": "Retrieves a specific chat by number"
+					},
+					"response": []
+				}
+			],
+			"description": "Chat management endpoints"
+		},
+		{
+			"name": "Messages",
+			"item": [
+				{
+					"name": "Create Message",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const response = pm.response.json();",
+									"    pm.collectionVariables.set('messageNumber', response.number);",
+									"    pm.environment.set('messageNumber', response.number);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"body\": \"Hello, world!\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/applications/{{applicationToken}}/chats/{{chatNumber}}/messages",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"applications",
+								"{{applicationToken}}",
+								"chats",
+								"{{chatNumber}}",
+								"messages"
+							]
+						},
+						"description": "Creates a new message in a chat"
+					},
+					"response": []
+				},
+				{
+					"name": "List Messages",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/applications/{{applicationToken}}/chats/{{chatNumber}}/messages",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"applications",
+								"{{applicationToken}}",
+								"chats",
+								"{{chatNumber}}",
+								"messages"
+							]
+						},
+						"description": "Retrieves all messages in a chat"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Message",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/applications/{{applicationToken}}/chats/{{chatNumber}}/messages/{{messageNumber}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"applications",
+								"{{applicationToken}}",
+								"chats",
+								"{{chatNumber}}",
+								"messages",
+								"{{messageNumber}}"
+							]
+						},
+						"description": "Retrieves a specific message by number"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Message",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"body\": \"Updated message content\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/applications/{{applicationToken}}/chats/{{chatNumber}}/messages/{{messageNumber}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"applications",
+								"{{applicationToken}}",
+								"chats",
+								"{{chatNumber}}",
+								"messages",
+								"{{messageNumber}}"
+							]
+						},
+						"description": "Updates a message's body content"
+					},
+					"response": []
+				},
+				{
+					"name": "Search Messages",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/applications/{{applicationToken}}/chats/{{chatNumber}}/messages/search?q=hello",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"applications",
+								"{{applicationToken}}",
+								"chats",
+								"{{chatNumber}}",
+								"messages",
+								"search"
+							],
+							"query": [
+								{
+									"key": "q",
+									"value": "hello",
+									"description": "Search query for message content"
+								}
+							]
+						},
+						"description": "Searches messages using Elasticsearch with partial matching"
+					},
+					"response": []
+				}
+			],
+			"description": "Message management and search endpoints"
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost",
+			"type": "string"
+		},
+		{
+			"key": "applicationToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "chatNumber",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "messageNumber",
+			"value": "1",
+			"type": "string"
+		}
+	]
+}
